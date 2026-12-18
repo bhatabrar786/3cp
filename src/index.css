@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-paper text-ink font-sans antialiased; }
+
+.card { @apply bg-card border border-line rounded-2xl shadow-card; }
+.btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-bronze px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-bronze-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60; }
+.btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-card px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-bronze hover:text-bronze-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze; }
+.input { @apply w-full rounded-xl border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-bronze/25; }
+.label { @apply mb-1.5 block text-sm font-medium text-ink; }
+.badge-demo { @apply inline-flex items-center rounded-full bg-bronze-soft px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-bronze-dark; }
