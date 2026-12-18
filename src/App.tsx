@@ -587,7 +587,7 @@ function AuthPage({ go }: { go: (p: Page) => void }) {
               .from('companies').insert({ name: company }).select('id').single();
             if (cErr) throw cErr;
             const { error: rErr } = await supabase.from('recruiters').insert({
-              user_id: data.user.id, company_id: comp.id,
+              id: data.user.id, user_id: data.user.id, company_id: comp.id,
             });
             if (rErr) throw rErr;
           }
