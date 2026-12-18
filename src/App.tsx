@@ -604,14 +604,6 @@ function AuthPage({ go }: { go: (p: Page) => void }) {
     }
   }
 
-  async function google() {
-    if (!supabase) return;
-    const { error: err } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: window.location.origin },
-    });
-    if (err) setError(err.message);
-  }
 
   return (
     <main className="mx-auto max-w-xl px-4 pt-10 sm:px-6">
@@ -661,14 +653,6 @@ function AuthPage({ go }: { go: (p: Page) => void }) {
           </p>
         )}
 
-        {isSupabaseConfigured && (
-          <>
-            <button onClick={google} className="btn-secondary mt-5 w-full">Continue with Google</button>
-            <div className="my-5 flex items-center gap-3 text-xs text-muted">
-              <span className="h-px flex-1 bg-line" /> or use institutional credentials <span className="h-px flex-1 bg-line" />
-            </div>
-          </>
-        )}
 
         <form onSubmit={submit} className="mt-5 space-y-4">
           {mode === 'register' && (
