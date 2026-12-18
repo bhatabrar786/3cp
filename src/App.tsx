@@ -622,12 +622,11 @@ function AuthPage({ go }: { go: (p: Page) => void }) {
 
         {!isSupabaseConfigured && (
           <div className="mt-5 rounded-xl border border-bronze/40 bg-bronze-soft/60 p-4 text-sm" role="note">
-            <strong>Setup notice:</strong> the Supabase backend is not configured in this
-            deployment yet, so sign-in is honestly unavailable — no fake login is offered.
-            Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> (see
-            <code> .env.example</code> and the README) to enable real accounts. The public
-            site, departments, opportunities and analytics remain available in clearly
-            labelled demo mode.
+            <strong>Accounts opening soon:</strong> 3CP is currently in its pilot phase,
+            so registration and sign-in are not open yet. You can explore the public
+            portal, departments, opportunities and Placement Intelligence analytics in
+            clearly labelled demo mode. Student, recruiter and administrator accounts
+            will be activated once the university database is connected.
           </div>
         )}
 
