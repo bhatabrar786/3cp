@@ -6,6 +6,7 @@ import {
 import { catalogue, catalogueSourceNote } from './data/catalogue';
 import { demoJobs, demoStats, summarise } from './data/demo';
 import { isSupabaseConfigured, supabase, type Role } from './lib/supabase';
+import { iustLogo } from './iustLogo';
 
 type Page = 'home' | 'departments' | 'opportunities' | 'analytics' | 'auth' | 'workspace';
 
@@ -26,13 +27,14 @@ function useHashPage(): [Page, (p: Page) => void] {
   return [page, go];
 }
 
-function Logo() {
+function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-3">
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-bronze text-base font-extrabold tracking-tight text-white">3CP</span>
-      <span className="leading-tight">
-        <span className="block text-lg font-extrabold tracking-tight">3CP</span>
-        <span className="block text-[11px] font-medium uppercase tracking-wide text-muted">Campus Career &amp; Placement Portal</span>
+      <img src={iustLogo} alt="Islamic University of Science and Technology logo"
+        className="h-12 w-12 rounded-full bg-white object-contain p-1 ring-1 ring-line" />
+      <span className="leading-tight text-left">
+        <span className={`block text-lg font-extrabold tracking-tight ${light ? 'text-white' : ''}`}>3CP</span>
+        <span className={`block text-[11px] font-medium uppercase tracking-wide ${light ? 'text-blue-100' : 'text-muted'}`}>Campus Career &amp; Placement Portal</span>
       </span>
     </span>
   );
@@ -52,7 +54,13 @@ function Header({ page, go }: { page: Page; go: (p: Page) => void }) {
     { id: 'workspace', label: 'Workspace' },
   ];
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+      <div className="bg-[#083E73] text-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[12px] font-medium sm:px-6">
+          <span>Islamic University of Science and Technology · Awantipora, Kashmir</span>
+          <span className="hidden sm:inline">Centralized Campus Career &amp; Placement Portal</span>
+        </div>
+      </div>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <button onClick={() => go('home')} aria-label="3CP home"><Logo /></button>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -82,11 +90,11 @@ function Header({ page, go }: { page: Page; go: (p: Page) => void }) {
 
 function Footer({ go }: { go: (p: Page) => void }) {
   return (
-    <footer className="mt-16 border-t border-line bg-card">
+    <footer className="mt-16 bg-[#083E73] text-blue-50">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
         <div>
-          <Logo />
-          <p className="mt-3 text-sm text-muted">
+          <Logo light />
+          <p className="mt-3 text-sm text-blue-100">
             One centralized platform bringing students, recruiters and university
             placement data together at the Islamic University of Science and
             Technology (IUST), Awantipora, Kashmir.
@@ -95,23 +103,23 @@ function Footer({ go }: { go: (p: Page) => void }) {
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wide">Explore</h3>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><button className="hover:text-bronze-dark" onClick={() => go('analytics')}>Placement Statistics</button></li>
-            <li><button className="hover:text-bronze-dark" onClick={() => go('departments')}>Departments &amp; Programmes</button></li>
-            <li><button className="hover:text-bronze-dark" onClick={() => go('opportunities')}>Opportunities</button></li>
-            <li><button className="hover:text-bronze-dark" onClick={() => go('auth')}>Login / Register</button></li>
+            <li><button className="text-blue-50 hover:text-white hover:underline" onClick={() => go('analytics')}>Placement Statistics</button></li>
+            <li><button className="text-blue-50 hover:text-white hover:underline" onClick={() => go('departments')}>Departments &amp; Programmes</button></li>
+            <li><button className="text-blue-50 hover:text-white hover:underline" onClick={() => go('opportunities')}>Opportunities</button></li>
+            <li><button className="text-blue-50 hover:text-white hover:underline" onClick={() => go('auth')}>Login / Register</button></li>
           </ul>
         </div>
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wide">Data honesty</h3>
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-3 text-sm text-blue-100">
             Figures labelled <strong>DEMO DATA</strong> are fictional and shown only so
             every feature can be tested. Official statistics count verified
             placement records only.
           </p>
-          <p className="mt-3 text-sm text-muted">Privacy &amp; terms documents will be published with the official university launch.</p>
+          <p className="mt-3 text-sm text-blue-100">Privacy &amp; terms documents will be published with the official university launch.</p>
         </div>
       </div>
-      <div className="border-t border-line py-4 text-center text-xs text-muted">
+      <div className="border-t border-white/20 py-4 text-center text-xs text-blue-100">
         3CP — Centralized Campus Career &amp; Placement Portal · Built for IUST, Kashmir
       </div>
     </footer>
@@ -142,20 +150,74 @@ function HomePage({ go }: { go: (p: Page) => void }) {
 
   return (
     <main>
-      <section className="mx-auto max-w-6xl px-4 pb-10 pt-12 sm:px-6 sm:pt-16">
-        <p className="text-sm font-bold uppercase tracking-widest text-bronze">Welcome to 3CP · IUST, Kashmir</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-          Connecting Campus Talent With Career Opportunities
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted">
-          One centralized platform bringing students, recruiters and university
-          placement data together to create a smarter campus career ecosystem.
-          Welcome, students — build your profile, discover opportunities, and
-          let verified recruiters find you.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <button className="btn-primary" onClick={() => go('analytics')}>Explore Placement Statistics</button>
-          <button className="btn-secondary" onClick={() => go('auth')}>Get Started</button>
+      <section className="bg-gradient-to-br from-[#062F57] via-[#083E73] to-[#0E5AA7] text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.5fr_1fr]">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-widest text-blue-200">Welcome to 3CP</p>
+            <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+              Connecting Campus Talent With Career Opportunities
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-blue-50">
+              The Centralized Campus Career &amp; Placement Portal of the Islamic
+              University of Science and Technology, Awantipora, Kashmir — one
+              platform where students, recruiters and the university meet, so no
+              opportunity is lost between a notice board and a department office.
+            </p>
+            <p className="mt-3 max-w-2xl leading-relaxed text-blue-100">
+              Welcome, students. Build your profile, discover jobs and internships,
+              track every application, and let verified recruiters find you — with
+              your information shared only with your consent.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#083E73] transition hover:bg-blue-50" onClick={() => go('auth')}>Get Started — Login / Register</button>
+              <button className="inline-flex items-center justify-center rounded-xl border border-white/50 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10" onClick={() => go('analytics')}>Explore Placement Statistics</button>
+            </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-blue-100">
+              <li>✓ Verified recruiters only</li>
+              <li>✓ Student consent controls sharing</li>
+              <li>✓ Official figures from verified records</li>
+            </ul>
+          </div>
+          <div className="mx-auto w-full max-w-sm rounded-3xl bg-white p-8 text-center shadow-2xl">
+            <img src={iustLogo}
+              alt="Logo of the Islamic University of Science and Technology"
+              className="mx-auto h-36 w-36 object-contain" />
+            <p className="mt-4 text-base font-extrabold leading-snug text-[#0C2748]">
+              Islamic University of<br />Science and Technology
+            </p>
+            <p className="mt-1 text-sm text-muted">Awantipora, Kashmir</p>
+            <div className="mx-auto mt-5 h-px w-24 bg-line" />
+            <p className="mt-5 text-sm font-semibold text-[#083E73]">3CP — Centralized Campus<br />Career &amp; Placement Portal</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6" aria-label="About 3CP">
+        <p className="text-sm font-bold uppercase tracking-widest text-bronze">Overview</p>
+        <h2 className="mt-2 text-3xl font-extrabold tracking-tight">What is 3CP, and why does it exist?</h2>
+        <div className="mt-4 grid gap-6 text-[15px] leading-relaxed text-muted lg:grid-cols-2">
+          <p>
+            Until now, students, recruiters and the university worked separately.
+            A recruiter looking for suitable students had to approach every
+            department one by one, students depended on notices to learn about
+            opportunities, and placement records stayed scattered across files.
+            3CP removes that separation.
+          </p>
+          <p>
+            On 3CP, every student has one professional profile connected to the
+            real IUST catalogue of schools, departments and programmes. Verified
+            recruiters search and shortlist candidates in one place, and the
+            university verifies records and reads the complete placement picture
+            on the Placement Intelligence dashboard. Demo figures are always
+            labelled <strong>DEMO DATA</strong> — official statistics count
+            university-verified records only.
+          </p>
+        </div>
+        <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <StatCard label="Schools at IUST" value="9" sub="Plus university centres &amp; colleges" />
+          <StatCard label="Departments" value="25" sub="Across all schools" />
+          <StatCard label="Centres" value="26" sub="University centres" />
+          <StatCard label="Programme offerings" value="86" sub="In the 3CP catalogue" />
         </div>
       </section>
 
@@ -236,6 +298,20 @@ function HomePage({ go }: { go: (p: Page) => void }) {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6" aria-label="Join 3CP">
+        <div className="rounded-3xl bg-gradient-to-r from-[#083E73] to-[#0E5AA7] px-6 py-10 text-center text-white sm:px-10">
+          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Your career journey starts here</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-blue-50">
+            Students, create your profile today. Recruiters, register your company
+            for university verification. One portal, one record, every opportunity.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <button className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#083E73] transition hover:bg-blue-50" onClick={() => go('auth')}>Create Your Account</button>
+            <button className="inline-flex items-center justify-center rounded-xl border border-white/50 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10" onClick={() => go('opportunities')}>View Opportunities</button>
+          </div>
+        </div>
       </section>
     </main>
   );
@@ -462,13 +538,13 @@ function AnalyticsPage() {
               <div className="mt-4 h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={byDept} margin={{ left: -12, right: 8 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E7E0D8" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#D6E4F2" />
                     <XAxis dataKey="department" tick={{ fontSize: 10 }} interval={0} angle={-18} textAnchor="end" height={64} />
                     <YAxis tick={{ fontSize: 11 }} />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="eligible" name="Eligible" fill="#E7DCCB" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="placed" name="Placed" fill="#9A6B3F" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="eligible" name="Eligible" fill="#BCD6F0" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="placed" name="Placed" fill="#0E5AA7" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -479,8 +555,8 @@ function AnalyticsPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie data={donut} dataKey="value" nameKey="name" innerRadius={62} outerRadius={96} paddingAngle={2}>
-                      <Cell fill="#9A6B3F" />
-                      <Cell fill="#E7DCCB" />
+                      <Cell fill="#0E5AA7" />
+                      <Cell fill="#BCD6F0" />
                     </Pie>
                     <Tooltip />
                     <Legend />
@@ -493,11 +569,11 @@ function AnalyticsPage() {
               <div className="mt-4 h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={trend} margin={{ left: -12, right: 12 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E7E0D8" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#D6E4F2" />
                     <XAxis dataKey="batch" tick={{ fontSize: 11 }} />
                     <YAxis tick={{ fontSize: 11 }} unit="%" domain={[0, 100]} />
                     <Tooltip formatter={(v: number) => [`${v}%`, 'Placement rate']} />
-                    <Line type="monotone" dataKey="rate" stroke="#9A6B3F" strokeWidth={2.5} dot={{ fill: '#9A6B3F' }} />
+                    <Line type="monotone" dataKey="rate" stroke="#0E5AA7" strokeWidth={2.5} dot={{ fill: '#0E5AA7' }} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
