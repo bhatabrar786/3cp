@@ -546,6 +546,15 @@ function AuthPage({ go }: { go: (p: Page) => void }) {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [adminExists, setAdminExists] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      if (!supabase) return;
+      const { data, error: rpcErr } = await supabase.rpc('admin_exists');
+      if (!rpcErr) setAdminExists(Boolean(data));
+    })();
+  }, []);
 
   const roles: { id: Role; label: string }[] = [
     { id: 'student', label: 'Student' },
@@ -568,7 +577,6 @@ function AuthPage({ go }: { go: (p: Page) => void }) {
         setMessage('Signed in successfully. Opening your workspace…');
         go('workspace');
       } else {
-        if (role === 'admin') throw new Error('Administrator accounts are provisioned internally. Public registration is disabled.');
         const { data, error: err } = await supabase.auth.signUp({ email, password });
         if (err) throw err;
         if (data.user) {
@@ -592,7 +600,9 @@ function AuthPage({ go }: { go: (p: Page) => void }) {
             if (rErr) throw rErr;
           }
         }
-        setMessage(role === 'recruiter'
+        setMessage(role === 'admin'
+          ? 'First administrator account created. Admin registration is now closed. Please sign in.'
+          : role === 'recruiter'
           ? 'Registration submitted. Your account stays pending until a university placement administrator verifies it.'
           : 'Account created. Please verify your email if prompted, then sign in.');
         setMode('signin');
@@ -625,7 +635,7 @@ function AuthPage({ go }: { go: (p: Page) => void }) {
         <div className="mt-6 grid grid-cols-3 gap-1 rounded-xl bg-bronze-soft/70 p-1" role="tablist" aria-label="Role">
           {roles.map((r) => (
             <button key={r.id} role="tab" aria-selected={role === r.id}
-              onClick={() => { setRole(r.id); if (r.id === 'admin') setMode('signin'); }}
+              onClick={() => setRole(r.id)}
               className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition ${role === r.id ? 'bg-card shadow-card' : 'text-muted hover:text-ink'}`}>
               {r.label}
             </button>
@@ -635,16 +645,23 @@ function AuthPage({ go }: { go: (p: Page) => void }) {
         <div className="mt-5 flex gap-6 border-b border-line">
           <button onClick={() => setMode('signin')}
             className={`pb-2.5 text-sm font-semibold ${mode === 'signin' ? 'border-b-2 border-bronze text-ink' : 'text-muted'}`}>Sign In</button>
-          {role !== 'admin' && (
+          {(role !== 'admin' || adminExists === false) && (
             <button onClick={() => setMode('register')}
               className={`pb-2.5 text-sm font-semibold ${mode === 'register' ? 'border-b-2 border-bronze text-ink' : 'text-muted'}`}>
-              {role === 'student' ? 'Create Student Account' : 'Register Company'}
+              {role === 'student' ? 'Create Student Account' : role === 'recruiter' ? 'Register Company' : 'Create First Admin Account'}
             </button>
           )}
         </div>
 
-        {role === 'admin' && (
-          <p className="mt-4 text-sm text-muted">Administrator accounts are provisioned internally. Public registration is disabled.</p>
+        {role === 'admin' && adminExists === false && (
+          <p className="mt-4 rounded-xl bg-paper p-3 text-sm text-muted">
+            No administrator account exists yet. The first administrator can register here.
+            As soon as that account is created, admin registration closes automatically and
+            further administrators can only be added by the existing admin.
+          </p>
+        )}
+        {role === 'admin' && adminExists === true && (
+          <p className="mt-4 text-sm text-muted">Administrator registration is closed. Sign in with the existing admin account; new administrators are added by the current admin.</p>
         )}
         {role === 'recruiter' && mode === 'register' && (
           <p className="mt-4 rounded-xl bg-paper p-3 text-sm text-muted">
@@ -692,7 +709,7 @@ function AuthPage({ go }: { go: (p: Page) => void }) {
           {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800" role="alert">{error}</p>}
           {message && <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800" role="status">{message}</p>}
           <button type="submit" className="btn-primary w-full" disabled={busy}>
-            {busy ? 'Please wait…' : mode === 'signin' ? 'Sign In' : role === 'student' ? 'Create Student Account' : 'Register Company'}
+            {busy ? 'Please wait…' : mode === 'signin' ? 'Sign In' : role === 'student' ? 'Create Student Account' : role === 'recruiter' ? 'Register Company' : 'Create First Admin Account'}
           </button>
         </form>
       </div>
